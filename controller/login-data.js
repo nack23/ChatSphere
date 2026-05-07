@@ -2,7 +2,7 @@ let data = require("../model/signup-schema");
 
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
-
+require("dotenv").config();
 let logindata = async (req, res) => {
 
     try {
@@ -40,7 +40,7 @@ let logindata = async (req, res) => {
                     username:user.username
                 },
 
-                "mysecretkey",
+                 process.env.SECRET_KEY,
 
                 {
                     expiresIn: "1d"

@@ -1,8 +1,8 @@
 let mongoose=require("mongoose")
-
+require("dotenv").config();
 let dbconnection=async(req,res)=>{
     try {
-        let con=await mongoose.connect("mongodb://127.0.0.1:27017/chatapp")
+        let con=await mongoose.connect(process.env.MONGO_URL)
         console.log("DB connected")
     } catch (error) {
         console.log("db connection problem")

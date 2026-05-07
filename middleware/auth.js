@@ -8,7 +8,7 @@ let auth = (req, res, next) => {
 
         let decoded = jwt.verify(
             token,
-            "mysecretkey"
+            process.env.SECRET_KEY
         );
 
         req.user = decoded;
