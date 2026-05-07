@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#07122b;
+      min-height:100vh;
+      overflow-x:hidden;
+      color:white;
+      padding:25px;
+      position:relative;
+    }
+
+    .bg1,
+    .bg2{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(120px);
+      opacity:0.35;
+      z-index:-1;
+    }
+
+    .bg1{
+      width:350px;
+      height:350px;
+      background:#7c3aed;
+      top:-100px;
+      left:-100px;
+    }
+
+    .bg2{
+      width:400px;
+      height:400px;
+      background:#06b6d4;
+      right:-100px;
+      bottom:-100px;
+    }
+
+    .navbar{
+      width:100%;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(20px);
+      border-radius:25px;
+      padding:20px 30px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:30px;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .logo{
+      font-size:2rem;
+      font-weight:800;
+      color:#38bdf8;
+    }
+
+    .user-box{
+      display:flex;
+      align-items:center;
+      gap:15px;
+      background:#111c36;
+      padding:10px 18px;
+      border-radius:50px;
+    }
+
+    .avatar{
+      width:45px;
+      height:45px;
+      border-radius:50%;
+      background:#38bdf8;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:black;
+      font-weight:700;
+      font-size:1.1rem;
+    }
+
+    .main{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(20px);
+      border-radius:30px;
+      padding:30px;
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 15px 30px rgba(0,0,0,0.3);
+    }
+
+    .card h2{
+      margin-bottom:25px;
+      font-size:1.6rem;
+      color:#38bdf8;
+    }
+
+    /* USERS */
+
+    .user-list{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+
+    .user-link{
+      text-decoration:none;
+      color:white;
+    }
+
+    .user{
+      width:100%;
+      background:#111c36;
+      border:1px solid rgba(255,255,255,0.05);
+      padding:16px;
+      border-radius:22px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:15px;
+      transition:0.3s;
+    }
+
+    .user:hover{
+      transform:translateY(-4px);
+      background:#16213e;
+      box-shadow:0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    .user-info{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      min-width:0;
+    }
+
+    .user-avatar{
+      width:55px;
+      height:55px;
+      border-radius:50%;
+      background:linear-gradient(
+        135deg,
+        #7c3aed,
+        #38bdf8
+      );
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-weight:700;
+      font-size:1.2rem;
+      color:white;
+      flex-shrink:0;
+    }
+
+    .user-text{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+    }
+
+    .user-text h4{
+      font-size:1rem;
+      font-weight:600;
+    }
+
+    .active-box{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .active-dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:#22c55e;
+      box-shadow:0 0 10px #22c55e;
+    }
+
+    .active-text{
+      font-size:0.8rem;
+      color:#94a3b8;
+    }
+
+    .chat-btn{
+      padding:10px 18px;
+      border:none;
+      border-radius:14px;
+      background:#38bdf8;
+      color:black;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.3s;
+      font-size:0.9rem;
+      flex-shrink:0;
+    }
+
+    .chat-btn:hover{
+      transform:scale(1.05);
+    }
+
+    /* GROUP */
+
+    .group-box{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .group{
+      background:#111c36;
+      padding:18px;
+      border-radius:18px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .join-btn{
+      padding:10px 22px;
+      border:none;
+      border-radius:50px;
+      background:#7c3aed;
+      color:white;
+      font-weight:600;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-block;
+      transition:0.3s;
+    }
+
+    .join-btn:hover{
+      transform:scale(1.05);
+    }
+
+    /* NOTE */
+
+    .note-form textarea{
+      width:100%;
+      height:140px;
+      resize:none;
+      border:none;
+      outline:none;
+      border-radius:18px;
+      background:#111c36;
+      padding:20px;
+      color:white;
+      font-size:1rem;
+      margin-bottom:20px;
+    }
+
+    .note-form textarea::placeholder{
+      color:#94a3b8;
+    }
+
+    .send-btn{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:18px;
+      background:#38bdf8;
+      color:black;
+      font-size:1rem;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .send-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 10px 25px rgba(56,189,248,0.3);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px){
+
+      body{
+        padding:15px;
+      }
+
+      .navbar{
+        justify-content:center;
+        text-align:center;
+      }
+
+      .main{
+        grid-template-columns:1fr;
+      }
+
+      .card{
+        padding:20px;
+      }
+
+      .user{
+        padding:14px;
+      }
+
+      .user-avatar{
+        width:48px;
+        height:48px;
+        font-size:1rem;
+      }
+
+      .chat-btn{
+        padding:8px 14px;
+        font-size:0.8rem;
+      }
+
+    }
+
+    @media(max-width:500px){
+
+      .logo{
+        font-size:1.5rem;
+      }
+
+      .user{
+        flex-direction:row;
+        align-items:center;
+      }
+
+      .user-info{
+        gap:10px;
+      }
+
+      .user-avatar{
+        width:42px;
+        height:42px;
+        font-size:0.9rem;
+      }
+
+      .user-text h4{
+        font-size:0.9rem;
+      }
+
+      .active-text{
+        display:none;
+      }
+
+      .chat-btn{
+        padding:7px 12px;
+        font-size:0.75rem;
+      }
+
+      .group{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+    }
+
+    .logout-btn{
+    padding:10px 18px;
+    background:#ef4444;
+    color:white;
+    border-radius:14px;
+    text-decoration:none;
+    font-weight:700;
+    transition:0.3s;
+}
+
+.logout-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(239,68,68,0.3);
+}
+
+  </style>
+
+</head>
+<body>
+
+  <div class="bg1"></div>
+  <div class="bg2"></div>
+
+  <!-- NAVBAR -->
+
+  <div class="navbar">
+
+    <div class="logo">
+      💬 ChatSphere
+    </div>
+
+    <div class="user-box">
+      <a href="/logout" class="logout-btn">
+
+   Logout
+
+</a>
+
+      <div class="avatar">
+        <%= username.charAt(0).toUpperCase() %>
+      </div>
+
+      <div>
+        <h3><%= username %></h3>
+        <small>Welcome Back 👋</small>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- MAIN -->
+
+  <div class="main">
+
+    <!-- USERS -->
+
+    <div class="card">
+
+      <h2>Online Users</h2>
+
+      <div class="user-list">
+
+        <% users.forEach(user => { %>
+
+          <a
+            href="/profile/<%= user._id %>"
+            class="user-link"
+          >
+
+            <div class="user">
+
+              <div class="user-info">
+
+                <div class="user-avatar">
+
+                  <%= user.username
+                    .charAt(0)
+                    .toUpperCase()
+                  %>
+
+                </div>
+
+                <div class="user-text">
+
+                  <h4>
+                    <%= user.username %>
+                  </h4>
+
+                  <div class="active-box">
+
+                    <span class="active-dot"></span>
+
+                    <span class="active-text">
+                      Active Now
+                    </span>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <button class="chat-btn">
+                Profile
+              </button>
+
+            </div>
+
+          </a>
+
+        <% }) %>
+
+      </div>
+
+    </div>
+
+    <!-- GROUP CHAT -->
+
+    <div class="card">
+
+      <h2>Group Chats</h2>
+
+      <div class="group-box">
+
+        <div class="group">
+
+          <div>
+            <h3>Developers Hub 🚀</h3>
+            <small>1.2k Members</small>
+          </div>
+
+          <a href="/group-chat" class="join-btn">
+            Join
+          </a>
+
+        </div>
+
+        <div class="group">
+
+          <div>
+            <h3> Group chat 📚</h3>
+            <small>850 Members</small>
+          </div>
+
+          <a href="/group-chat" class="join-btn">
+            Join
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- NOTES -->
+
+    <div class="card">
+
+      <h2>Send Quick Note</h2>
+
+      <form class="note-form">
+
+        <textarea
+          placeholder="Write your note here..."
+        ></textarea>
+
+        <button class="send-btn">
+          Send Note
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ChatSphere Group Chat</title>
+
+<script src="/socket.io/socket.io.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#07122b;
+    color:white;
+    height:100vh;
+    overflow:hidden;
+    position:relative;
+}
+
+.bg1,
+.bg2{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:0.35;
+    z-index:-1;
+}
+
+.bg1{
+    width:350px;
+    height:350px;
+    background:#7c3aed;
+    top:-100px;
+    left:-100px;
+}
+
+.bg2{
+    width:400px;
+    height:400px;
+    background:#06b6d4;
+    right:-100px;
+    bottom:-100px;
+}
+
+.container{
+    width:100%;
+    height:100vh;
+    padding:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.chat-wrapper{
+    width:100%;
+    max-width:1200px;
+    height:95vh;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    border-radius:35px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 0 50px rgba(0,0,0,0.4);
+}
+
+.navbar{
+    padding:20px 30px;
+    background:rgba(0,0,0,0.15);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.logo{
+    font-size:1.8rem;
+    font-weight:800;
+    color:#38bdf8;
+}
+
+.user-box{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:#111c36;
+    padding:10px 18px;
+    border-radius:50px;
+}
+
+.avatar{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#38bdf8;
+    color:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:700;
+}
+
+.chat-box{
+    flex:1;
+    overflow-y:auto;
+    padding:25px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.message{
+    max-width:420px;
+    padding:16px;
+    border-radius:20px;
+    animation:show 0.3s ease;
+    word-wrap:break-word;
+}
+
+.my-message{
+    background:#38bdf8;
+    color:black;
+    margin-left:auto;
+    border-bottom-right-radius:5px;
+    box-shadow:0 10px 25px rgba(56,189,248,0.25);
+}
+
+.other-message{
+    background:#111c36;
+    color:white;
+    margin-right:auto;
+    border-bottom-left-radius:5px;
+    border:1px solid rgba(255,255,255,0.05);
+}
+
+.my-message strong{
+    color:#07122b;
+    display:block;
+    margin-bottom:8px;
+}
+
+.other-message strong{
+    color:#38bdf8;
+    display:block;
+    margin-bottom:8px;
+}
+
+@keyframes show{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0px);
+    }
+
+}
+
+.send-area{
+    padding:20px;
+    background:rgba(0,0,0,0.15);
+    border-top:1px solid rgba(255,255,255,0.08);
+}
+
+.send-box{
+    display:flex;
+    gap:15px;
+}
+
+.send-box input{
+    flex:1;
+    padding:18px;
+    border:none;
+    outline:none;
+    border-radius:18px;
+    background:#111c36;
+    color:white;
+    font-size:1rem;
+}
+
+.send-box input::placeholder{
+    color:#94a3b8;
+}
+
+.send-box button{
+    border:none;
+    padding:18px 30px;
+    border-radius:18px;
+    background:#38bdf8;
+    color:black;
+    font-size:1rem;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.send-box button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(56,189,248,0.3);
+}
+
+.chat-box::-webkit-scrollbar{
+    width:6px;
+}
+
+.chat-box::-webkit-scrollbar-thumb{
+    background:#38bdf8;
+    border-radius:20px;
+}
+
+@media(max-width:700px){
+
+    .navbar{
+        justify-content:center;
+        text-align:center;
+    }
+
+    .chat-wrapper{
+        height:100vh;
+        border-radius:0px;
+    }
+
+    .message{
+        max-width:100%;
+    }
+
+    .send-box{
+        flex-direction:column;
+    }
+
+    .send-box button{
+        width:100%;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="bg1"></div>
+<div class="bg2"></div>
+
+<div class="container">
+
+<div class="chat-wrapper">
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            💬 ChatSphere
+        </div>
+
+        <div class="user-box">
+
+            <div class="avatar">
+                <%= username.charAt(0).toUpperCase() %>
+            </div>
+
+            <div>
+                <h4><%= useremail %></h4>
+                <small>Online</small>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CHAT -->
+
+    <div class="chat-box" id="chat-box">
+
+    <% messages.forEach(data => { %>
+
+        <div class="
+            message
+            <%= data.username === username
+                ? 'my-message'
+                : 'other-message'
+            %>
+        ">
+
+            <strong>
+                <%= data.username %>
+            </strong>
+
+            <p>
+                <%= data.message %>
+            </p>
+
+        </div>
+
+    <% }) %>
+
+</div>
+
+    <!-- SEND -->
+
+    <div class="send-area">
+
+        <div class="send-box">
+
+            <input
+                type="text"
+                id="message"
+                placeholder="Type your message..."
+            >
+
+            <button onclick="sendMessage()">
+                Send
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+const socket = io();
+
+let username = "<%= username %>";
+
+function sendMessage(){
+
+    let message = document.getElementById(
+        "message"
+    ).value;
+
+    if(message.trim() === "") return;
+
+    socket.emit("send-message", {
+
+        username,
+        message
+
+    });
+
+    document.getElementById(
+        "message"
+    ).value = "";
+
+}
+
+
+// RECEIVE MESSAGE
+
+socket.on("receive-message", (data) => {
+
+    let chatBox = document.getElementById(
+        "chat-box"
+    );
+
+    chatBox.innerHTML += `
+
+        <div class="
+            message
+            ${data.username === username
+                ? 'my-message'
+                : 'other-message'}
+        ">
+
+            <strong>${data.username}</strong>
+
+            <p>${data.message}</p>
+
+        </div>
+
+    `;
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+});
+
+</script>
+
+</body>
+</html>

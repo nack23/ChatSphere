@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>User Profile</title>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#07122b;
+    min-height:100vh;
+    overflow:hidden;
+    color:white;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+/* BG */
+
+.bg1,
+.bg2{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:0.35;
+    z-index:-1;
+}
+
+.bg1{
+    width:350px;
+    height:350px;
+    background:#7c3aed;
+    top:-120px;
+    left:-120px;
+}
+
+.bg2{
+    width:400px;
+    height:400px;
+    background:#06b6d4;
+    right:-120px;
+    bottom:-120px;
+}
+
+/* CARD */
+
+.profile-card{
+    width:100%;
+    max-width:500px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    border-radius:35px;
+    padding:45px 35px;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,0.35);
+    position:relative;
+    overflow:hidden;
+}
+
+.profile-card::before{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    background:rgba(124,58,237,0.2);
+    border-radius:50%;
+    top:-80px;
+    right:-80px;
+    filter:blur(20px);
+}
+
+/* AVATAR */
+
+.avatar{
+    width:130px;
+    height:130px;
+    border-radius:50%;
+    margin:auto;
+    background:linear-gradient(
+        135deg,
+        #7c3aed,
+        #38bdf8
+    );
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:3rem;
+    font-weight:700;
+    margin-bottom:25px;
+    box-shadow:0 10px 30px rgba(56,189,248,0.35);
+}
+
+/* NAME */
+
+h1{
+    font-size:2.2rem;
+    margin-bottom:10px;
+    font-weight:700;
+}
+
+/* STATUS */
+
+.status-box{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    margin-bottom:30px;
+}
+
+.active-dot{
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#22c55e;
+    box-shadow:0 0 12px #22c55e;
+}
+
+.status-text{
+    color:#94a3b8;
+    font-size:0.95rem;
+}
+
+/* INFO BOX */
+
+.info-box{
+    background:#111c36;
+    border-radius:25px;
+    padding:22px;
+    margin-bottom:30px;
+    border:1px solid rgba(255,255,255,0.04);
+}
+
+.info-box h3{
+    color:#38bdf8;
+    margin-bottom:12px;
+}
+
+.info-box p{
+    color:#94a3b8;
+    line-height:1.6;
+    font-size:0.95rem;
+}
+
+/* BUTTONS */
+
+.btn-box{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+.chat-btn,
+.back-btn{
+    padding:15px 26px;
+    border:none;
+    border-radius:18px;
+    text-decoration:none;
+    font-weight:700;
+    transition:0.3s;
+    font-size:0.95rem;
+}
+
+.chat-btn{
+    background:#38bdf8;
+    color:black;
+    box-shadow:0 10px 25px rgba(56,189,248,0.25);
+}
+
+.back-btn{
+    background:#111c36;
+    color:white;
+}
+
+.chat-btn:hover,
+.back-btn:hover{
+    transform:translateY(-4px);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px){
+
+    .profile-card{
+        padding:35px 22px;
+        border-radius:28px;
+    }
+
+    .avatar{
+        width:100px;
+        height:100px;
+        font-size:2.3rem;
+    }
+
+    h1{
+        font-size:1.7rem;
+    }
+
+    .btn-box{
+        flex-direction:column;
+    }
+
+    .chat-btn,
+    .back-btn{
+        width:100%;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="bg1"></div>
+<div class="bg2"></div>
+
+<div class="profile-card">
+
+    <!-- AVATAR -->
+
+    <div class="avatar">
+
+        <%= user.username
+          .charAt(0)
+          .toUpperCase()
+        %>
+
+    </div>
+
+    <!-- NAME -->
+
+    <h1>
+        <%= user.username %>
+    </h1>
+
+    <!-- STATUS -->
+
+    <div class="status-box">
+
+        <span class="active-dot"></span>
+
+        <span class="status-text">
+
+            Active Now
+
+        </span>
+
+    </div>
+
+    <!-- INFO -->
+
+    <div class="info-box">
+
+        <h3>
+            About User
+        </h3>
+
+        <p>
+            Connect and chat instantly with
+            <%= user.username %>.
+            Start a private conversation and
+            enjoy realtime messaging experience.
+        </p>
+
+    </div>
+
+    <!-- BUTTONS -->
+
+    <div class="btn-box">
+
+        <a
+          href="/personal-chat/<%= user._id %>"
+          class="chat-btn"
+        >
+
+          💬 Personal Chat
+
+        </a>
+
+        <a
+          href="/dashboard"
+          class="back-btn"
+        >
+
+          ← Back Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

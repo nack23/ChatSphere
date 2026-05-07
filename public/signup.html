@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#07122b;
+      overflow:hidden;
+      position:relative;
+      padding:20px;
+    }
+
+    .bg1,
+    .bg2{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(120px);
+      opacity:0.45;
+    }
+
+    .bg1{
+      width:350px;
+      height:350px;
+      background:#7c3aed;
+      left:-100px;
+      top:-100px;
+    }
+
+    .bg2{
+      width:420px;
+      height:420px;
+      background:#06b6d4;
+      right:-120px;
+      bottom:-120px;
+    }
+
+    .container{
+      width:100%;
+      max-width:1300px;
+      min-height:720px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(20px);
+      border-radius:35px;
+      overflow:hidden;
+      display:flex;
+      position:relative;
+      z-index:10;
+      box-shadow:0 0 50px rgba(0,0,0,0.5);
+    }
+
+    .left{
+      width:55%;
+      padding:70px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      color:white;
+    }
+
+    .logo{
+      font-size:2.8rem;
+      font-weight:800;
+      color:#38bdf8;
+      margin-bottom:25px;
+    }
+
+    .left h1{
+      font-size:5rem;
+      line-height:1.1;
+      margin-bottom:25px;
+      font-weight:800;
+    }
+
+    .left p{
+      max-width:650px;
+      color:#cbd5e1;
+      line-height:1.9;
+      font-size:1.1rem;
+      margin-bottom:40px;
+    }
+
+    .buttons{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .buttons a{
+      padding:16px 45px;
+      border-radius:50px;
+      text-decoration:none;
+      font-size:1rem;
+      font-weight:700;
+      transition:0.4s;
+    }
+
+    .login-btn{
+      background:transparent;
+      border:2px solid #38bdf8;
+      color:#38bdf8;
+    }
+
+    .signup-btn{
+      background:#38bdf8;
+      color:black;
+    }
+
+    .buttons a:hover{
+      transform:translateY(-5px);
+      box-shadow:0 12px 30px rgba(56,189,248,0.3);
+    }
+
+    .right{
+      width:45%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px;
+    }
+
+    .form-box{
+      width:100%;
+      max-width:420px;
+      background:#071226;
+      border-radius:30px;
+      padding:40px 35px;
+      box-shadow:0 0 40px rgba(0,0,0,0.45);
+      animation:slide 0.5s ease;
+    }
+
+    @keyframes slide{
+      from{
+        opacity:0;
+        transform:translateX(40px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateX(0px);
+      }
+    }
+
+    .dots{
+      display:flex;
+      gap:10px;
+      margin-bottom:30px;
+    }
+
+    .dot{
+      width:14px;
+      height:14px;
+      border-radius:50%;
+    }
+
+    .red{background:#ef4444;}
+    .yellow{background:#facc15;}
+    .green{background:#22c55e;}
+
+    .form-box h2{
+      color:white;
+      margin-bottom:30px;
+      text-align:center;
+      font-size:2.2rem;
+    }
+
+    .input-box{
+      margin-bottom:20px;
+    }
+
+    .input-box input{
+      width:100%;
+      padding:15px;
+      border:none;
+      outline:none;
+      border-radius:14px;
+      background:#1e293b;
+      color:white;
+      font-size:1rem;
+    }
+
+    .input-box input::placeholder{
+      color:#94a3b8;
+    }
+
+    .submit-btn{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:14px;
+      background:#38bdf8;
+      color:black;
+      font-size:1rem;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .submit-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 10px 25px rgba(56,189,248,0.3);
+    }
+
+    .bottom{
+      text-align:center;
+      color:#cbd5e1;
+      margin-top:20px;
+    }
+
+    .bottom a{
+      color:#38bdf8;
+      text-decoration:none;
+      font-weight:600;
+    }
+
+    @media(max-width:1000px){
+
+      .container{
+        flex-direction:column;
+      }
+
+      .left,
+      .right{
+        width:100%;
+      }
+
+      .left{
+        text-align:center;
+        padding:50px 30px;
+      }
+
+      .left h1{
+        font-size:3rem;
+      }
+
+    }
+
+    @media(max-width:600px){
+
+      .left h1{
+        font-size:2.2rem;
+      }
+
+      .buttons a{
+        width:100%;
+        text-align:center;
+      }
+
+      .form-box{
+        padding:30px 20px;
+      }
+
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <div class="bg1"></div>
+  <div class="bg2"></div>
+
+  <div class="container">
+
+    <div class="left">
+
+      <div class="logo">💬 ChatSphere</div>
+
+      <h1>Connect With Your Friends Anytime</h1>
+
+      <p>
+        Experience fast, secure, and real-time messaging with a modern dark theme chat application.
+      </p>
+
+      <div class="buttons">
+        <a href="#" class="login-btn">Login</a>
+        <a href="#" class="signup-btn">Sign Up</a>
+      </div>
+
+    </div>
+
+    <div class="right">
+
+      <div class="form-box">
+
+        <div class="dots">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+        </div>
+
+        <h2>Create Account</h2>
+
+        <form action="/signup-data" method="post">
+
+          <div class="input-box">
+            <input type="text" name="username" placeholder="Enter Username" required>
+          </div>
+
+          <div class="input-box">
+            <input type="email" name="email" placeholder="Enter Email" required>
+          </div>
+
+          <div class="input-box">
+            <input type="password" name="password" placeholder="Enter Password" required>
+          </div>
+
+          <button type="submit" class="submit-btn">
+   Sign Up
+</button>
+
+        </form>
+
+        <div class="bottom">
+          Already have an account?
+          <a href="/login">Login</a>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

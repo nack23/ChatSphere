@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatSphere</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      background:#0f172a;
+      overflow:hidden;
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+    }
+
+    .bg1,
+    .bg2{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(90px);
+      opacity:0.5;
+    }
+
+    .bg1{
+      width:300px;
+      height:300px;
+      background:#7c3aed;
+      top:-80px;
+      left:-80px;
+    }
+
+    .bg2{
+      width:350px;
+      height:350px;
+      background:#06b6d4;
+      bottom:-100px;
+      right:-100px;
+    }
+
+    .container{
+      width:90%;
+      max-width:1100px;
+      min-height:600px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      backdrop-filter:blur(20px);
+      border-radius:30px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:60px;
+      position:relative;
+      z-index:10;
+      box-shadow:0 0 40px rgba(0,0,0,0.5);
+    }
+
+    .left{
+      width:50%;
+    }
+
+    .logo{
+      font-size:2rem;
+      font-weight:700;
+      margin-bottom:20px;
+      color:#38bdf8;
+    }
+
+    .left h1{
+      font-size:3.5rem;
+      line-height:1.2;
+      margin-bottom:20px;
+    }
+
+    .left p{
+      color:#cbd5e1;
+      line-height:1.8;
+      margin-bottom:35px;
+      max-width:500px;
+    }
+
+    .btns{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:15px 35px;
+      border:none;
+      border-radius:50px;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s ease;
+      text-decoration:none;
+      display:inline-block;
+    }
+
+    .login{
+      background:#38bdf8;
+      color:black;
+    }
+
+    .signup{
+      background:transparent;
+      border:2px solid #38bdf8;
+      color:#38bdf8;
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+      box-shadow:0 10px 25px rgba(56,189,248,0.4);
+    }
+
+    .right{
+      width:45%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .chat-box{
+      width:100%;
+      max-width:350px;
+      background:#111827;
+      border-radius:25px;
+      padding:25px;
+      box-shadow:0 0 30px rgba(0,0,0,0.4);
+      animation:float 3s ease-in-out infinite;
+    }
+
+    .top{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:20px;
+    }
+
+    .dot{
+      width:12px;
+      height:12px;
+      border-radius:50%;
+    }
+
+    .red{background:#ef4444;}
+    .yellow{background:#facc15;}
+    .green{background:#22c55e;}
+
+    .message{
+      padding:12px 18px;
+      border-radius:20px;
+      margin-bottom:15px;
+      width:fit-content;
+      max-width:80%;
+      font-size:0.95rem;
+    }
+
+    .m1{
+      background:#1e293b;
+    }
+
+    .m2{
+      background:#38bdf8;
+      color:black;
+      margin-left:auto;
+    }
+
+    .m3{
+      background:#7c3aed;
+      margin-left:auto;
+    }
+
+    @keyframes float{
+      0%,100%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-15px);
+      }
+    }
+
+    @media(max-width:900px){
+      .container{
+        flex-direction:column;
+        text-align:center;
+        padding:40px 25px;
+      }
+
+      .left,
+      .right{
+        width:100%;
+      }
+
+      .left{
+        margin-bottom:40px;
+      }
+
+      .left h1{
+        font-size:2.5rem;
+      }
+
+      .left p{
+        margin:auto;
+        margin-bottom:30px;
+      }
+
+      .btns{
+        justify-content:center;
+      }
+    }
+
+    @media(max-width:500px){
+      .left h1{
+        font-size:2rem;
+      }
+
+      .btn{
+        width:100%;
+      }
+
+      .chat-box{
+        max-width:100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg1"></div>
+  <div class="bg2"></div>
+
+  <div class="container">
+
+    <div class="left">
+      <div class="logo">💬 ChatSphere</div>
+
+      <h1>Connect With Your Friends Anytime</h1>
+
+      <p>
+        Experience fast, secure, and real-time messaging with a modern dark theme chat application. Share messages, media, and stay connected everywhere.
+      </p>
+
+      <div class="btns">
+        <a href="/login" class="btn login">Login</a>
+        <a href="/signup" class="btn signup">Sign Up</a>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="chat-box">
+
+        <div class="top">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+        </div>
+
+        <div class="message m1">
+          Hey 👋 Welcome to ChatSphere
+        </div>
+
+        <div class="message m2">
+          Dark UI looks amazing 🔥
+        </div>
+
+        <div class="message m1">
+          Real-time messaging enabled ⚡
+        </div>
+
+        <div class="message m3">
+          Let's start chatting 🚀
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
