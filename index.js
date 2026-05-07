@@ -54,9 +54,9 @@ app.use(allpath);
 
 
 // SERVER
+const PORT = process.env.PORT || 3500;
+server.listen(PORT, () => {
 
-server.listen(3500, () => {
-
-    console.log("port run on 3500");
+    console.log(`Server running on port ${PORT}`);
 
 });
